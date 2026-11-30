@@ -55,7 +55,9 @@ function edgeCache(): Cache | undefined {
 
 function envFlag(name: string) {
   try {
-    return typeof process !== 'undefined' ? process.env?.[name] : undefined;
+    // Through globalThis: webworker builds replace a literal `process.env` with `{}`.
+    const proc = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process;
+    return proc?.env?.[name];
   } catch {
     return undefined;
   }

@@ -9,7 +9,10 @@ let db: Database | null = null
 let boundUrl: string | undefined
 
 function connectionString() {
-  return typeof process !== 'undefined' ? process.env.POSTGRES_URL : undefined
+  // Read through globalThis: the webworker server build (Cloudflare, Netlify)
+  // replaces a literal `process.env` with `{}` at build time.
+  const proc = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process
+  return proc?.env?.POSTGRES_URL
 }
 
 export function getSql() {
