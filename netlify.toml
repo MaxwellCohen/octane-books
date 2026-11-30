@@ -1,0 +1,16 @@
+[build]
+  # Git pushes do not build: .github/workflows/netlify-deploy.yml batches them
+  # and triggers a build hook. Exit 0 cancels the build.
+  ignore = "test -z \"$INCOMING_HOOK_URL\""
+  # adapters/netlify.ts writes the SSR function to .netlify/v1/functions.
+  command = "NETLIFY=1 pnpm run build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Hashed build assets never change.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

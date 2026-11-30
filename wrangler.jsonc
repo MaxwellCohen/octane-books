@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "octane-books",
+  "main": "./dist/server/worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Asset-first: only misses reach the Worker. Leave not_found_handling unset so
+  // unknown paths reach Octane SSR (and its 404 page).
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS"
+  }
+}
