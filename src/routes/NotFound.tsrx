@@ -1,5 +1,5 @@
-import { buttonClasses } from '@/components/ui/button'
-import { EmptyState } from '@/components/ui/EmptyState.tsrx'
+import { buttonClasses } from '../components/ui/button'
+import { EmptyState } from '../components/ui/EmptyState.tsrx'
 
 export function NotFound() @{
   <>

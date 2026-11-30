@@ -1,8 +1,8 @@
 import type { OctaneNode } from 'octane'
-import { BookOpen, Building2, CalendarDays, Globe, Hash } from '@/components/ui/icons.tsrx'
-import { StarRating } from '@/components/ui/StarRating.tsrx'
-import type { BookDetails } from '@/features/book/book-types'
-import { formatCount, getLanguageLabel } from '@/features/book/book-utils'
+import { BookOpen, Building2, CalendarDays, Globe, Hash } from '../../../components/ui/icons.tsrx'
+import { StarRating } from '../../../components/ui/StarRating.tsrx'
+import type { BookDetails } from '../book-types'
+import { formatCount, getLanguageLabel } from '../book-utils'
 import { BookCover } from './BookCover.tsrx'
 
 const DETAIL_SIZES = '(min-width: 768px) 18rem, 60vw'

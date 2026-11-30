@@ -1,6 +1,8 @@
-# Octane Books
+# Octane Books (optimized)
 
-Goodreads catalog demo built with [Octane](https://octanejs.dev/): `.tsrx` components compiled to direct DOM code, streaming SSR, Octane Data reads, Tailwind CSS v4, and Drizzle on Neon Postgres. Port of the shared "Books" app (markup and behavior follow `react-router-books`).
+This is the `optimized` branch: island hydration, a server catalog cache, CDN cache headers and self-hosted fonts. `OPTIMIZATIONS.md` lists each change. `main` keeps the framework defaults.
+
+Goodreads catalog demo built with [Octane](https://octanejs.dev/): `.tsrx` components compiled to direct DOM code, server rendering, Tailwind CSS v4, and Drizzle on Neon Postgres. Port of the shared "Books" app (markup and behavior follow `react-router-books`).
 
 ## Environment
 
@@ -18,16 +20,16 @@ Copy `.env.example` to `.env`.
 
 ## How it is put together
 
-- `octane.config.ts` — routes (`/`, `/:id`, a 404 catch-all), the shared `Layout`, and the data store module.
-- `src/features/book/books.data.ts` — the read contracts; `src/server/data.ts` answers them from Postgres or the preview catalog.
+- `octane.config.ts` — routes (`/`, `/:id`, a 404 catch-all), the shared `Layout`, and a global middleware that sets document `Cache-Control`. Every route is `hydrate: 'islands'`.
+- `src/server/pages.ts` — `before` middlewares that load each page's data (through `src/lib/server/catalog-cache.ts`) and pass it to the route in `state`. Unknown book ids get a real HTTP 404.
+- `src/islands/islands.tsrx` — the only components that hydrate: the desktop sidebar, the search box, the mobile filter button and dialog, and the book page's back link.
 - Navigation is document navigation: Octane has no client router, so search, filters and pagination change the URL with `location.replace` and the server renders the next page.
-- Unknown book ids get a real HTTP 404 from the `/:id` route's `before` middleware (`src/server/book-status.ts`).
 
 ## Deployment
 
 | Host | Build flag | Adapter |
 | --- | --- | --- |
-| Cloudflare Workers (https://octane-books.to-email-max.workers.dev) | `CLOUDFLARE=1` (or `WORKERS_CI`) | `@octanejs/adapter-cloudflare` |
+| Cloudflare Workers (https://octane-books-optimized.to-email-max.workers.dev) | `CLOUDFLARE=1` (or `WORKERS_CI`) | `@octanejs/adapter-cloudflare` |
 | Vercel | `VERCEL=1` (set by Vercel) | `@octanejs/adapter-vercel` |
 | Netlify | `NETLIFY=1` (set by Netlify) | `adapters/netlify.ts` (hand-written; Octane ships none) |
 

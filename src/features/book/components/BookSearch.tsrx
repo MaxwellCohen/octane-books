@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'octane'
-import { IconButton } from '@/components/ui/IconButton.tsrx'
-import { Search as SearchIcon, X } from '@/components/ui/icons.tsrx'
-import { inputClasses } from '@/components/ui/input'
-import { Spinner } from '@/components/ui/Spinner.tsrx'
-import { useCatalogParams } from '@/lib/catalog-context'
-import { replaceCatalog, useNavigationPending } from '@/lib/navigation'
-import { withFilters } from '@/lib/url-state'
-import { cn } from '@/lib/utils'
+import { IconButton } from '../../../components/ui/IconButton.tsrx'
+import { Search as SearchIcon, X } from '../../../components/ui/icons.tsrx'
+import { inputClasses } from '../../../components/ui/input'
+import { Spinner } from '../../../components/ui/Spinner.tsrx'
+import { useCatalogParams } from '../../../lib/catalog-context'
+import { replaceCatalog, useNavigationPending } from '../../../lib/navigation'
+import { withFilters } from '../../../lib/url-state'
+import { cn } from '../../../lib/utils'
 
 const DEBOUNCE_MS = 220
 

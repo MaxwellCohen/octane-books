@@ -1,3 +1,5 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 @import 'tailwindcss';
 @source "../**/*.tsrx";
 
@@ -24,8 +26,8 @@
   --color-danger: #e54848;
   --color-warning: #f5a524;
 
-  --font-geist-mono: 'Geist Mono', ui-monospace, monospace;
-  --font-geist-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-geist-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
+  --font-geist-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-sans: var(--font-geist-sans);
 
@@ -313,4 +315,19 @@ input[type='range']::-moz-range-thumb {
     animation: none;
     opacity: 1;
   }
+}
+
+/* <Hydrate independent> islands render inside a wrapper <div>. Keep the layouts
+   the full-hydration markup was built for: the sidebar island fills the aside's
+   flex column, and the header islands take part in the header's flex row
+   (`interaction()` listens for delegated events, which still bubble through a
+   `display: contents` element). */
+aside > [data-octane-hydrate-independent] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+header > [data-octane-hydrate-independent] {
+  display: contents;
 }

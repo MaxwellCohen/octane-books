@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils'
+import { cn } from '../../lib/utils'
 
 export function BookMark(props: { animated?: boolean; class?: string }) @{
   <svg aria-hidden="true" class={cn('size-6', props.class)} fill="none" viewBox="0 0 24 24">

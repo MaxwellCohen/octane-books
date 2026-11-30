@@ -1,5 +1,5 @@
-import type { BookSummary } from '@/features/book/book-types'
-import { buildHref, type SearchParams } from '@/lib/url-state'
+import type { BookSummary } from '../book-types'
+import { buildHref, type SearchParams } from '../../../lib/url-state'
 import { BookCover, BookCoverSkeleton } from './BookCover.tsrx'
 
 const GRID_SIZES =

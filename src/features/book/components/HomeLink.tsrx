@@ -1,6 +1,6 @@
-import { BookMark } from '@/components/ui/BookMark.tsrx'
-import { useCatalogParams } from '@/lib/catalog-context'
-import { buildHref } from '@/lib/url-state'
+import { BookMark } from '../../../components/ui/BookMark.tsrx'
+import { useCatalogParams } from '../../../lib/catalog-context'
+import { buildHref } from '../../../lib/url-state'
 
 export function HomeLink() @{
   const current = useCatalogParams()

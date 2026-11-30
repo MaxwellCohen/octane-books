@@ -1,13 +1,42 @@
-import { createContext, createPortal, useContext, useEffect, useRef, useState, type OctaneNode } from 'octane'
-import { Button } from '@/components/ui/Button.tsrx'
-import { SlidersHorizontal, X } from '@/components/ui/icons.tsrx'
+import { createPortal, useEffect, useRef, useState } from 'octane'
+import { Button } from '../components/ui/Button.tsrx'
+import { SlidersHorizontal, X } from '../components/ui/icons.tsrx'
+import { BackToBooksLink } from '../features/book/components/BackToBooksLink.tsrx'
+import { BookSearch } from '../features/book/components/BookSearch.tsrx'
+import { BookSidebar } from '../features/book/components/BookSidebar.tsrx'
+import { CatalogParamsContext, paramsFromRouteUrl } from '../lib/catalog-context'
 
-// Replaces the Ariakit dialog. The trigger sits in the sticky header, whose
-// backdrop-filter would trap a `fixed` child, so the dialog renders here at the
-// layout root and the trigger reaches it through context.
-const OpenContext = createContext<((open: boolean) => void) | null>(null)
+// The islands of the `hydrate: 'islands'` routes. Each one is an independent
+// root, so it does not see the shell's context: it gets the page URL as a
+// (serialized) prop and provides the catalog params from it again. (The
+// compiler rejects captures computed in the shell, e.g. already-parsed params.)
 
-export function MobileBookSidebar(props: { children?: OctaneNode; sidebar: OctaneNode }) @{
+type Props = { url: string }
+
+export function DesktopSidebarIsland(props: Props) @{
+  <CatalogParamsContext value={paramsFromRouteUrl(props.url)}>
+    <BookSidebar idPrefix="desktop" />
+  </CatalogParamsContext>
+}
+
+export function SearchIsland(props: Props) @{
+  <CatalogParamsContext value={paramsFromRouteUrl(props.url)}>
+    <BookSearch />
+  </CatalogParamsContext>
+}
+
+export function BackLinkIsland(props: Props & { class?: string }) @{
+  <CatalogParamsContext value={paramsFromRouteUrl(props.url)}>
+    <BackToBooksLink class={props.class} />
+  </CatalogParamsContext>
+}
+
+/**
+ * The header's filter button plus the sidebar dialog it opens. The dialog is
+ * portaled to <body> (the sticky header's backdrop-filter would trap a `fixed`
+ * child), so trigger and dialog live in one island.
+ */
+export function MobileSidebarIsland(props: Props) @{
   const [open, setOpen] = useState(false)
   const dialogRef = useRef<HTMLDivElement | null>(null)
 
@@ -28,12 +57,14 @@ export function MobileBookSidebar(props: { children?: OctaneNode; sidebar: Octan
     }
   }, [open])
 
-  <OpenContext value={setOpen}>
-    {props.children}
+  <>
+    <Button aria-label="Open filters" class="md:hidden" onClick={() => setOpen(true)} size="icon" variant="ghost">
+      <SlidersHorizontal class="size-4" />
+    </Button>
     @if (open) {
       <>
         {createPortal(
-          <>
+          <CatalogParamsContext value={paramsFromRouteUrl(props.url)}>
             <div class="fixed inset-0 z-40 bg-black/45 backdrop-blur-[2px] md:hidden" onClick={() => setOpen(false)} />
             <div
               aria-label="Book filters"
@@ -55,21 +86,12 @@ export function MobileBookSidebar(props: { children?: OctaneNode; sidebar: Octan
               >
                 <X class="size-5" />
               </button>
-              {props.sidebar}
+              <BookSidebar idPrefix="mobile" mobile />
             </div>
-          </>,
+          </CatalogParamsContext>,
           document.body,
         )}
       </>
     }
-  </OpenContext>
-}
-
-export function MobileBookSidebarTrigger() @{
-  const setOpen = useContext(OpenContext)
-  @if (setOpen) {
-    <Button aria-label="Open filters" class="md:hidden" onClick={() => setOpen(true)} size="icon" variant="ghost">
-      <SlidersHorizontal class="size-4" />
-    </Button>
-  }
+  </>
 }

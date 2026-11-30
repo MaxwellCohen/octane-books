@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils'
+import { cn } from '../../lib/utils'
 import { LoaderCircle } from './icons.tsrx'
 
 export function Spinner(props: { class?: string }) @{

@@ -1,6 +1,6 @@
 import type { OctaneNode } from 'octane'
-import { cn } from '@/lib/utils'
-import { Monitor, Moon, Sun } from '@/components/ui/icons.tsrx'
+import { cn } from '../../lib/utils'
+import { Monitor, Moon, Sun } from '../ui/icons.tsrx'
 import { setTheme, useTheme } from './theme'
 
 function ToggleButton(props: { active: boolean; children?: OctaneNode; label: string; onClick: () => void }) @{

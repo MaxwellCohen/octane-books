@@ -1,45 +1,43 @@
-import { useDataStore, useRead } from 'octane/data/octane'
-import { Button } from '@/components/ui/Button.tsrx'
-import { ErrorState } from '@/components/ui/ErrorState.tsrx'
-import { bookById } from '@/features/book/books.data'
-import { BackToBooksLink } from '@/features/book/components/BackToBooksLink.tsrx'
-import { BookDetail } from '@/features/book/components/BookDetail.tsrx'
-import { BookNotFound } from '@/features/book/components/BookNotFound.tsrx'
-import { paramsFromRouteUrl } from '@/lib/catalog-context'
+import { Hydrate } from 'octane'
+import { idle } from 'octane/hydration'
+import type { RenderRouteProps } from '@octanejs/vite-plugin'
+import { buttonClasses } from '../components/ui/button'
+import { ErrorState } from '../components/ui/ErrorState.tsrx'
+import { BookDetail } from '../features/book/components/BookDetail.tsrx'
+import { BookNotFound } from '../features/book/components/BookNotFound.tsrx'
+import { BackLinkIsland } from '../islands/islands.tsrx'
+import { readBook, readError } from '../lib/page-state'
 
-function BookBody(props: { delay?: string; id: string }) @{
-  const book = useRead(useDataStore().read(bookById, { id: props.id, delay: props.delay }))
+// Static shell: the `loadBook` middleware fetched the book (and set a 404 for
+// unknown ids). Only the back link hydrates, to go back in history.
+export function Book(props: RenderRouteProps) @{
+  const url = props.url
+  const data = readBook(props.state)
+  const error = readError(props.state)
 
-  @if (book) {
-    <>
-      <title>{book.title + ' · Octane Books'}</title>
-      <BookDetail book={book} />
-    </>
-  } @else {
-    <>
-      <title>Book not found · Octane Books</title>
-      <BookNotFound />
-    </>
-  }
-}
-
-export function Book(props: { params: Record<string, string>; url: string }) @{
-  const { delay } = paramsFromRouteUrl(props.url)
-
-  // The book is awaited by the route's `before` middleware (book-status.ts) too,
-  // so unknown ids answer with a real HTTP 404.
   <div class="flex flex-1 flex-col px-4 py-5 sm:px-6">
-    <BackToBooksLink class="mb-6" />
-    @try {
-      <BookBody delay={delay} id={props.params.id} />
-    } @pending {
-      <title>Book · Octane Books</title>
-    } @catch (error) {
-      <ErrorState body={error instanceof Error ? error.message : undefined} title="Can't load this book">
-        <Button class="mt-1" onClick={() => window.location.reload()} size="sm" variant="secondary">
-          Try again
-        </Button>
-      </ErrorState>
+    <Hydrate independent when={idle()}>
+      <BackLinkIsland class="mb-6" url={url} />
+    </Hydrate>
+    @if (data?.book) {
+      <>
+        <title>{data.book.title + ' · Octane Books'}</title>
+        <BookDetail book={data.book} />
+      </>
+    } @else if (data) {
+      <>
+        <title>Book not found · Octane Books</title>
+        <BookNotFound />
+      </>
+    } @else {
+      <>
+        <title>Book · Octane Books</title>
+        <ErrorState body={error?.message} title="Can't load this book">
+          <a class={buttonClasses({ className: 'mt-1', size: 'sm', variant: 'secondary' })} href={props.url}>
+            Try again
+          </a>
+        </ErrorState>
+      </>
     }
   </div>
 }

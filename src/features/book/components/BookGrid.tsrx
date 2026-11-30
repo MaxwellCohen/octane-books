@@ -1,7 +1,7 @@
-import { EmptyState } from '@/components/ui/EmptyState.tsrx'
-import { ITEMS_PER_PAGE, PRIORITY_COVER_COUNT } from '@/features/book/book-constants'
-import type { BookSummary } from '@/features/book/book-types'
-import type { SearchParams } from '@/lib/url-state'
+import { EmptyState } from '../../../components/ui/EmptyState.tsrx'
+import { ITEMS_PER_PAGE, PRIORITY_COVER_COUNT } from '../book-constants'
+import type { BookSummary } from '../book-types'
+import type { SearchParams } from '../../../lib/url-state'
 import { BookCard, BookCardSkeleton } from './BookCard.tsrx'
 
 const gridClass = 'grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7'

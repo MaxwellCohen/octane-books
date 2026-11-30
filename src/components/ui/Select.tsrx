@@ -1,5 +1,5 @@
 import type { OctaneNode } from 'octane'
-import { cn } from '@/lib/utils'
+import { cn } from '../../lib/utils'
 import { ChevronDown } from './icons.tsrx'
 
 type Props = {

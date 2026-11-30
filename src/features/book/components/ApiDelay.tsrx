@@ -1,8 +1,8 @@
 import { useState } from 'octane'
-import { Range } from '@/components/ui/Range.tsrx'
-import { useCatalogParams } from '@/lib/catalog-context'
-import { replaceCatalog, useNavigationPending } from '@/lib/navigation'
-import { API_DELAY_VALUES, formatApiDelay, getApiDelayMs, type SearchParams } from '@/lib/url-state'
+import { Range } from '../../../components/ui/Range.tsrx'
+import { useCatalogParams } from '../../../lib/catalog-context'
+import { replaceCatalog, useNavigationPending } from '../../../lib/navigation'
+import { API_DELAY_VALUES, formatApiDelay, getApiDelayMs, type SearchParams } from '../../../lib/url-state'
 
 export function ApiDelay(props: { idPrefix: string }) @{
   const current = useCatalogParams()

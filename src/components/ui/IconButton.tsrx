@@ -1,5 +1,5 @@
 import type { OctaneNode } from 'octane'
-import { cn } from '@/lib/utils'
+import { cn } from '../../lib/utils'
 
 const base =
   'text-muted hover:bg-card focus-visible:ring-accent/40 dark:hover:bg-card-dark inline-flex shrink-0 items-center justify-center rounded-md transition-colors hover:text-black focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:hover:text-white'

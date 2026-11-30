@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils'
+import { cn } from '../../lib/utils'
 import { Star } from './icons.tsrx'
 
 const STARS = [0, 1, 2, 3, 4]

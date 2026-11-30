@@ -3,7 +3,7 @@ import { vercel } from '@octanejs/adapter-vercel'
 import { defineConfig, RenderRoute } from '@octanejs/vite-plugin'
 import { buildHost, type Host } from './adapters/host'
 import { netlify } from './adapters/netlify'
-import { bookStatus } from './src/server/book-status'
+import { cacheHeaders, loadBook, loadHome } from './src/server/pages'
 
 declare const __OCTANE_HOST__: Host | undefined
 
@@ -23,20 +23,31 @@ const adapter =
 
 export default defineConfig({
   adapter,
-  data: '/src/store.ts',
+  // Document Cache-Control for every page (see src/server/pages.ts).
+  middlewares: [cacheHeaders],
   router: {
     routes: [
-      new RenderRoute({ path: '/', entry: ['Home', '/src/routes/Home.tsrx'], layout: '/src/Layout.tsrx' }),
+      // `hydrate: 'islands'`: the page is a static shell plus <Hydrate independent>
+      // islands; data is loaded by the route's `before` middleware.
+      new RenderRoute({
+        path: '/',
+        entry: ['Home', '/src/routes/Home.tsrx'],
+        layout: '/src/Layout.tsrx',
+        hydrate: 'islands',
+        before: [loadHome],
+      }),
       new RenderRoute({
         path: '/:id',
         entry: ['Book', '/src/routes/Book.tsrx'],
         layout: '/src/Layout.tsrx',
-        before: [bookStatus],
+        hydrate: 'islands',
+        before: [loadBook],
       }),
       new RenderRoute({
         path: '/*path',
         entry: ['NotFound', '/src/routes/NotFound.tsrx'],
         layout: '/src/Layout.tsrx',
+        hydrate: 'islands',
         status: 404,
       }),
     ],

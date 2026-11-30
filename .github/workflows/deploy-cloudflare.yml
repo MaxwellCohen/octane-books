@@ -1,10 +1,10 @@
 name: Deploy to Cloudflare
 
-# This worker has no Workers Builds connection, so pushes to `main`
+# This worker has no Workers Builds connection, so pushes to `optimized`
 # build and deploy it from here instead.
 on:
   push:
-    branches: [main]
+    branches: [optimized]
   workflow_dispatch:
 
 concurrency:
@@ -55,7 +55,7 @@ jobs:
       - name: Smoke test
         run: |
           for i in 1 2 3 4 5 6; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' https://octane-books.to-email-max.workers.dev/)
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://octane-books-optimized.to-email-max.workers.dev/)
             echo "attempt $i: $code"
             [ "$code" = 200 ] && exit 0
             sleep 10

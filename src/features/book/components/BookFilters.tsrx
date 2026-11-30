@@ -1,8 +1,8 @@
 import { useState } from 'octane'
-import { Button } from '@/components/ui/Button.tsrx'
-import { inputClasses } from '@/components/ui/input'
-import { Range } from '@/components/ui/Range.tsrx'
-import { Select } from '@/components/ui/Select.tsrx'
+import { Button } from '../../../components/ui/Button.tsrx'
+import { inputClasses } from '../../../components/ui/input'
+import { Range } from '../../../components/ui/Range.tsrx'
+import { Select } from '../../../components/ui/Select.tsrx'
 import {
   LANGUAGES,
   LISTS,
@@ -15,10 +15,10 @@ import {
   PAGE_FILTER_VALUES,
   RATING_FILTER_VALUES,
   YEAR_FILTER_VALUES,
-} from '@/features/book/book-constants'
-import { useCatalogParams } from '@/lib/catalog-context'
-import { replaceCatalog, useNavigationPending } from '@/lib/navigation'
-import { withFilters, type SearchParams } from '@/lib/url-state'
+} from '../book-constants'
+import { useCatalogParams } from '../../../lib/catalog-context'
+import { replaceCatalog, useNavigationPending } from '../../../lib/navigation'
+import { withFilters, type SearchParams } from '../../../lib/url-state'
 
 export function BookFilters(props: { idPrefix: string }) @{
   const current = useCatalogParams()
